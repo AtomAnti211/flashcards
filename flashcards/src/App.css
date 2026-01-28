@@ -39,49 +39,44 @@ h1 {
   cursor: pointer;
 }
 
-/* RESZPONZÍV GRID — 6 → 4 → 3 → 2 → 1 */
+/* RESZPONZÍV GRID – finomabb töréspontok */
 
 .cards {
   display: grid;
   gap: 16px;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto 30px;
   padding: 0 10px;
 }
 
 /* 6 oszlop */
-@media (min-width: 1200px) {
-  .cards {
-    grid-template-columns: repeat(6, 1fr);
-  }
+@media (min-width: 1400px) {
+  .cards { grid-template-columns: repeat(6, 1fr); }
+}
+
+/* 5 oszlop */
+@media (max-width: 1399px) and (min-width: 1000px) {
+  .cards { grid-template-columns: repeat(5, 1fr); }
 }
 
 /* 4 oszlop */
-@media (max-width: 1199px) and (min-width: 900px) {
-  .cards {
-    grid-template-columns: repeat(4, 1fr);
-  }
+@media (max-width: 999px) and (min-width: 750px) {
+  .cards { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* 3 oszlop */
-@media (max-width: 899px) and (min-width: 600px) {
-  .cards {
-    grid-template-columns: repeat(3, 1fr);
-  }
+@media (max-width: 749px) and (min-width: 550px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* 2 oszlop */
-@media (max-width: 599px) and (min-width: 400px) {
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
+@media (max-width: 549px) and (min-width: 400px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* 1 oszlop */
 @media (max-width: 399px) {
-  .cards {
-    grid-template-columns: repeat(1, 1fr);
-  }
+  .cards { grid-template-columns: repeat(1, 1fr); }
 }
 
 /* Kártya */
@@ -97,6 +92,24 @@ h1 {
   align-items: center;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   cursor: pointer;
+  position: relative;
+  transition: box-shadow 0.25s, transform 0.25s, opacity 1.2s ease-in-out;
+}
+
+/* Kártya hover – finom kiemelés + csillogás */
+
+.flashcard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 14px rgba(255,255,255,0.8),
+              0 0 20px rgba(150,180,255,0.7);
+}
+
+/* Kártya halványodás a 3. fordítás után (lassabb) */
+
+.flashcard.correct,
+.flashcard.wrong {
+  opacity: 0.45;
+  transition: opacity 1.2s ease-in-out;
 }
 
 .flashcard.correct {
@@ -112,7 +125,7 @@ h1 {
   font-size: 16px;
 }
 
-/* NAGYOBB körök */
+/* KÖRÖK – csak hoverkor pulzálnak */
 
 .answer-buttons {
   margin-top: 8px;
@@ -121,22 +134,50 @@ h1 {
   justify-content: center;
 }
 
+.circle-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .circle {
   width: 38px;
   height: 38px;
   border-radius: 50%;
   cursor: pointer;
+  transition: none;
 }
 
-.circle.green {
-  background: #4caf50;
+/* csak hoverkor pulzáljon az adott kör */
+.circle:hover {
+  animation: pulse 1.2s infinite ease-in-out;
 }
 
-.circle.red {
-  background: #f44336;
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
 }
+
+.circle.green { background: #4caf50; }
+.circle.red { background: #f44336; }
 
 .result {
   margin-top: 6px;
   font-weight: bold;
 }
+
+/* REZZENÉS EFFEKT – a Flashcard.tsx adja hozzá a .shake osztályt */
+
+.flashcard.shake {
+  animation: shake 0.18s ease-in-out;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+
